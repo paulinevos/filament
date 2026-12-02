@@ -80,8 +80,27 @@ abstract class Asset
         try {
             return $this->getInstalledVersion($package);
         } catch (Throwable $exception) {
-            return $this->getInstalledVersion('filament/support');
+            return $this->getInstalledVersionOfFirstInstalledPackage(['filament/support', 'filament/filament']);
         }
+    }
+
+    /**
+     * Monorepo installs (e.g. a VCS checkout of the whole repository) only register filament/filament,
+     * the split packages are merely "replaced" and carry no version of their own.
+     *
+     * @param  array<string>  $packages
+     */
+    protected function getInstalledVersionOfFirstInstalledPackage(array $packages): string
+    {
+        foreach ($packages as $package) {
+            try {
+                return $this->getInstalledVersion($package);
+            } catch (LogicException $exception) {
+                continue;
+            }
+        }
+
+        throw new LogicException('Unable to determine the installed version of any Filament package.');
     }
 
     protected function getInstalledVersion(string $package): string
