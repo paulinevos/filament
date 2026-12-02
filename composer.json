@@ -3,23 +3,38 @@
     "description": "An open-source framework for building polished, maintainable business software with Laravel.",
     "license": "MIT",
     "require": {
-        "php": "^8.2",
         "composer-runtime-api": "^2.1",
-        "ext-intl": "*"
+        "ext-intl": "*",
+        "php": "^8.2",
+        "anourvalar/eloquent-serialize": "^1.3.6",
+        "blade-ui-kit/blade-heroicons": "^2.5",
+        "chillerlan/php-qrcode": "^5.0",
+        "composer/class-map-generator": "^1.6",
+        "danharrin/date-format-converter": "^0.3",
+        "danharrin/livewire-rate-limiting": "^2.0",
+        "illuminate/contracts": "^11.28|^12.0|^13.0",
+        "kirschbaum-development/eloquent-power-joins": "^4.0",
+        "league/csv": "^9.27",
+        "league/flysystem": "^3.0",
+        "league/uri-components": "^7.0",
+        "livewire/livewire": "^4.4.9",
+        "nette/php-generator": "^4.0",
+        "openspout/openspout": "^4.23",
+        "pragmarx/google2fa": "^8.0|^9.0",
+        "pragmarx/google2fa-qrcode": "^3.0|^4.0",
+        "ryangjchandler/blade-capture-directive": "^1.0",
+        "spatie/invade": "^2.0",
+        "spatie/laravel-package-tools": "^1.9",
+        "symfony/console": "^7.0|^8.0",
+        "symfony/html-sanitizer": "^7.0|^8.0",
+        "ueberdosis/tiptap-php": "^2.2.1"
     },
     "require-dev": {
-        "anourvalar/eloquent-serialize": "^1.3.6",
-        "chillerlan/php-qrcode": "^5.0",
-        "danharrin/date-format-converter": "^0.3.1",
-        "filament/support": "*",
         "larastan/larastan": "^3.0",
         "laravel/pint": "1.29.2",
         "laravel/prompts": "^0.3.5",
-        "league/csv": "^9.27",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "livewire/livewire": "^4.4.9",
         "nunomaduro/termwind": "^2.0",
-        "openspout/openspout": "^4.23",
         "orchestra/testbench": "^9.0|^10.0|^11.0",
         "pestphp/pest": "^4.0",
         "pestphp/pest-plugin-browser": "^4.1",
@@ -27,8 +42,6 @@
         "phiki/phiki": "^2.0",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2.1",
-        "pragmarx/google2fa": "^8.0|^9.0",
-        "pragmarx/google2fa-qrcode": "^3.0|^4.0",
         "rector/rector": "^2.0",
         "spatie/laravel-google-fonts": "^1.5",
         "spatie/laravel-medialibrary": "^11.21",
@@ -36,15 +49,13 @@
         "spatie/laravel-tags": "^4.2",
         "staudenmeir/belongs-to-through": "^2.5",
         "staudenmeir/eloquent-has-many-deep": "^1.7",
-        "symplify/monorepo-builder": "^11.0",
-        "ueberdosis/tiptap-php": "^2.2.1"
+        "symplify/monorepo-builder": "^11.0"
     },
     "autoload": {
         "files": [
             "packages/panels/src/global_helpers.php",
             "packages/panels/src/helpers.php",
-            "packages/support/src/helpers.php",
-            "tests/helpers.php"
+            "packages/support/src/helpers.php"
         ],
         "psr-4": {
             "Filament\\": [
@@ -63,9 +74,6 @@
             "Filament\\Schemas\\": "packages/schemas/src",
             "Filament\\Support\\": "packages/support/src",
             "Filament\\Tables\\": "packages/tables/src",
-            "Filament\\Tests\\": "tests/src",
-            "Filament\\Tests\\Database\\Factories\\": "tests/database/factories",
-            "Filament\\TranslationTool\\": "bin/TranslationTool/src",
             "Filament\\Upgrade\\": "packages/upgrade/src",
             "Filament\\Widgets\\": "packages/widgets/src"
         }
@@ -118,5 +126,45 @@
             "type": "path",
             "url": "packages/support"
         }
-    ]
+    ],
+    "replace": {
+        "filament/actions": "self.version",
+        "filament/forms": "self.version",
+        "filament/infolists": "self.version",
+        "filament/notifications": "self.version",
+        "filament/query-builder": "self.version",
+        "filament/schemas": "self.version",
+        "filament/support": "self.version",
+        "filament/tables": "self.version",
+        "filament/widgets": "self.version"
+    },
+    "autoload-dev": {
+        "files": [
+            "tests/helpers.php"
+        ],
+        "psr-4": {
+            "Filament\\Tests\\": "tests/src",
+            "Filament\\Tests\\Database\\Factories\\": "tests/database/factories",
+            "Filament\\TranslationTool\\": "bin/TranslationTool/src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Filament\\Actions\\ActionsServiceProvider",
+                "Filament\\Forms\\FormsServiceProvider",
+                "Filament\\Infolists\\InfolistsServiceProvider",
+                "Filament\\Notifications\\NotificationsServiceProvider",
+                "Filament\\QueryBuilder\\QueryBuilderServiceProvider",
+                "Filament\\Schemas\\SchemasServiceProvider",
+                "Filament\\Support\\SupportServiceProvider",
+                "Filament\\Tables\\TablesServiceProvider",
+                "Filament\\Widgets\\WidgetsServiceProvider",
+                "Filament\\FilamentServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-poc/unsupported-database-5x": "5.99.x-dev"
+        }
+    }
 }
